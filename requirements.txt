@@ -1,0 +1,22 @@
+# 智能点餐系统 - Python依赖包 v2.0
+# 使用 pip install -r requirements.txt 安装所有依赖
+
+# FastAPI - 现代快速的Python Web框架
+# 用于提供REST API和WebSocket服务
+fastapi>=0.100.0
+
+# Uvicorn - ASGI服务器
+# 用于运行FastAPI应用（支持HTTP、WebSocket）
+uvicorn[standard]>=0.23.0
+
+# Pydantic - 数据验证库
+# FastAPI依赖此库进行数据模型验证
+pydantic>=2.0.0
+
+# Streamlit - 数据可视化Web框架
+# 用于创建服务端管理界面
+streamlit>=1.28.0
+
+# Requests - HTTP请求库
+# Streamlit服务端界面使用此库调用API
+requests>=2.31.0

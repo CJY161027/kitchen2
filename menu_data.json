@@ -1,0 +1,114 @@
+{
+  "主食": [
+    {"name": "白米饭", "price": 2, "category": "主食"},
+    {"name": "馒头", "price": 1.5, "category": "主食"},
+    {"name": "面条", "price": 8, "category": "主食"},
+    {"name": "包子", "price": 3, "category": "主食"},
+    {"name": "饺子", "price": 10, "category": "主食"},
+    {"name": "炒饭", "price": 12, "category": "主食"}
+  ],
+  "荤菜": [
+    {"name": "红烧肉", "price": 28, "category": "荤菜"},
+    {"name": "鱼香肉丝", "price": 22, "category": "荤菜"},
+    {"name": "糖醋排骨", "price": 32, "category": "荤菜"},
+    {"name": "宫保鸡丁", "price": 24, "category": "荤菜"},
+    {"name": "回锅肉", "price": 26, "category": "荤菜"},
+    {"name": "东坡肉", "price": 38, "category": "荤菜"}
+  ],
+  "素菜": [
+    {"name": "炒青菜", "price": 12, "category": "素菜"},
+    {"name": "麻婆豆腐", "price": 15, "category": "素菜"},
+    {"name": "酸辣土豆丝", "price": 10, "category": "素菜"},
+    {"name": "地三鲜", "price": 16, "category": "素菜"},
+    {"name": "干煸四季豆", "price": 14, "category": "素菜"},
+    {"name": "清炒西兰花", "price": 15, "category": "素菜"}
+  ],
+  "饮品": [
+    {"name": "可乐", "price": 5, "category": "饮品"},
+    {"name": "雪碧", "price": 5, "category": "饮品"},
+    {"name": "奶茶", "price": 12, "category": "饮品"},
+    {"name": "酸奶", "price": 8, "category": "饮品"},
+    {"name": "橙汁", "price": 10, "category": "饮品"},
+    {"name": "矿泉水", "price": 3, "category": "饮品"}
+  ],
+  "餐后水果": [
+    {"name": "苹果", "price": 5, "category": "餐后水果"},
+    {"name": "香蕉", "price": 4, "category": "餐后水果"},
+    {"name": "耙耙柑", "price": 6, "category": "餐后水果"},
+    {"name": "西瓜", "price": 15, "category": "餐后水果"},
+    {"name": "葡萄", "price": 12, "category": "餐后水果"},
+    {"name": "芒果", "price": 10, "category": "餐后水果"}
+  ],
+  "川菜": [
+    {"name": "麻婆豆腐", "price": 18, "category": "川菜"},
+    {"name": "水煮鱼", "price": 38, "category": "川菜"},
+    {"name": "回锅肉", "price": 26, "category": "川菜"},
+    {"name": "宫保鸡丁", "price": 24, "category": "川菜"},
+    {"name": "鱼香肉丝", "price": 22, "category": "川菜"},
+    {"name": "辣子鸡", "price": 32, "category": "川菜"}
+  ],
+  "粤菜": [
+    {"name": "烧鹅", "price": 68, "category": "粤菜"},
+    {"name": "白切鸡", "price": 48, "category": "粤菜"},
+    {"name": "叉烧肉", "price": 38, "category": "粤菜"},
+    {"name": "虾饺", "price": 28, "category": "粤菜"},
+    {"name": "肠粉", "price": 15, "category": "粤菜"},
+    {"name": "煲仔饭", "price": 25, "category": "粤菜"}
+  ],
+  "鲁菜": [
+    {"name": "糖醋鲤鱼", "price": 42, "category": "鲁菜"},
+    {"name": "九转大肠", "price": 48, "category": "鲁菜"},
+    {"name": "葱烧海参", "price": 88, "category": "鲁菜"},
+    {"name": "德州扒鸡", "price": 58, "category": "鲁菜"},
+    {"name": "油焖大虾", "price": 68, "category": "鲁菜"},
+    {"name": "泰山三美", "price": 35, "category": "鲁菜"}
+  ],
+  "苏菜": [
+    {"name": "松鼠桂鱼", "price": 58, "category": "苏菜"},
+    {"name": "狮子头", "price": 36, "category": "苏菜"},
+    {"name": "盐水鸭", "price": 38, "category": "苏菜"},
+    {"name": "叫化鸡", "price": 48, "category": "苏菜"},
+    {"name": "蟹粉小笼", "price": 32, "category": "苏菜"},
+    {"name": "扬州炒饭", "price": 22, "category": "苏菜"}
+  ],
+  "浙菜": [
+    {"name": "西湖醋鱼", "price": 42, "category": "浙菜"},
+    {"name": "龙井虾仁", "price": 68, "category": "浙菜"},
+    {"name": "东坡肉", "price": 38, "category": "浙菜"},
+    {"name": "知味小笼", "price": 25, "category": "浙菜"},
+    {"name": "片儿川", "price": 18, "category": "浙菜"},
+    {"name": "嘉兴粽子", "price": 12, "category": "浙菜"}
+  ],
+  "闽菜": [
+    {"name": "佛跳墙", "price": 188, "category": "闽菜"},
+    {"name": "荔枝肉", "price": 32, "category": "闽菜"},
+    {"name": "沙县小吃", "price": 15, "category": "闽菜"},
+    {"name": "厦门海蛎煎", "price": 28, "category": "闽菜"},
+    {"name": "福州鱼丸", "price": 22, "category": "闽菜"},
+    {"name": "武夷山笋", "price": 25, "category": "闽菜"}
+  ],
+  "湘菜": [
+    {"name": "剁椒鱼头", "price": 48, "category": "湘菜"},
+    {"name": "小炒肉", "price": 26, "category": "湘菜"},
+    {"name": "毛氏红烧肉", "price": 38, "category": "湘菜"},
+    {"name": "口味虾", "price": 58, "category": "湘菜"},
+    {"name": "臭豆腐", "price": 15, "category": "湘菜"},
+    {"name": "辣椒炒肉", "price": 22, "category": "湘菜"}
+  ],
+  "徽菜": [
+    {"name": "黄山炖鸽", "price": 52, "category": "徽菜"},
+    {"name": "臭鳜鱼", "price": 68, "category": "徽菜"},
+    {"name": "徽州毛豆腐", "price": 25, "category": "徽菜"},
+    {"name": "刀板香", "price": 42, "category": "徽菜"},
+    {"name": "问政山笋", "price": 35, "category": "徽菜"},
+    {"name": "绩溪炒粉丝", "price": 18, "category": "徽菜"}
+  ],
+  "家常菜": [
+    {"name": "番茄炒蛋", "price": 12, "category": "家常菜"},
+    {"name": "青椒肉丝", "price": 18, "category": "家常菜"},
+    {"name": "蒜蓉西兰花", "price": 14, "category": "家常菜"},
+    {"name": "土豆烧牛肉", "price": 38, "category": "家常菜"},
+    {"name": "可乐鸡翅", "price": 28, "category": "家常菜"},
+    {"name": "红烧茄子", "price": 15, "category": "家常菜"}
+  ]
+}

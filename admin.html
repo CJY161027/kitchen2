@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>总控端 - 智能点餐系统</title>
+
+    <style>
+        :root {
+            --primary-bg: #1a1a2e;
+            --secondary-bg: #16213e;
+            --card-bg: #0f3460;
+            --accent: #e94560;
+            --warning: #FF6B35;
+            --processing: #FFC107;
+            --success: #28A745;
+            --info: #17a2b8;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ========== 顶部导航 ========== */
+        .header {
+            background: var(--secondary-bg);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .channel-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .channel-selector label {
+            color: var(--text-secondary);
+        }
+
+        .channel-selector select {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid var(--card-bg);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #666;
+        }
+
+        .status-dot.connected {
+            background: var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* ========== 统计卡片 ========== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px 30px;
+        }
+
+        .stat-card {
+            background: var(--secondary-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .stat-card.total .value { color: var(--info); }
+        .stat-card.pending .value { color: var(--warning); }
+        .stat-card.processing .value { color: var(--processing); }
+        .stat-card.completed .value { color: var(--success); }
+
+        /* ========== 操作栏 ========== */
+        .action-bar {
+            display: flex;
+            gap: 15px;
+            padding: 0 30px 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .action-btn.refresh {
+            background: var(--info);
+            color: white;
+        }
+
+        .action-btn.export {
+            background: var(--success);
+            color: white;
+        }
+
+        .action-btn.clear {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* ========== 订单列表 ========== */
+        .orders-section {
+            padding: 0 30px 30px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--card-bg);
+        }
+
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .order-card {
+            background: var(--secondary-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            border-left: 4px solid var(--warning);
+        }
+
+        .order-card.processing {
+            border-left-color: var(--processing);
+        }
+
+        .order-card.completed {
+            border-left-color: var(--success);
+        }
+
+        .order-card.cancelled {
+            border-left-color: var(--accent);
+            opacity: 0.6;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .channel-badge {
+            background: var(--card-bg);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .order-time {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .order-items {
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--card-bg);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            color: var(--text-primary);
+        }
+
+        .item-qty {
+            color: var(--processing);
+            font-weight: bold;
+        }
+
+        .item-price {
+            color: var(--text-secondary);
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid var(--card-bg);
+        }
+
+        .order-total {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .order-status.pending {
+            background: var(--warning);
+            color: white;
+        }
+
+        .order-status.processing {
+            background: var(--processing);
+            color: #333;
+        }
+
+        .order-status.completed {
+            background: var(--success);
+            color: white;
+        }
+
+        .order-status.cancelled {
+            background: var(--accent);
+            color: white;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-start {
+            background: var(--processing);
+            color: #333;
+        }
+
+        .btn-complete {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-delete {
+            background: #666;
+            color: white;
+        }
+
+        /* ========== 空状态 ========== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state .icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px;
+            }
+
+            .stats-bar {
+                padding: 15px;
+            }
+
+            .orders-section {
+                padding: 0 15px 15px;
+            }
+
+            .orders-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== 顶部导航 ========== -->
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">🎛️ 总控端</span>
+            <div class="channel-selector">
+                <label for="channelFilter">频道筛选：</label>
+                <select id="channelFilter" onchange="loadOrders()">
+                    <option value="all">全部频道</option>
+                </select>
+            </div>
+        </div>
+        <div class="connection-status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">连接中...</span>
+        </div>
+    </header>
+
+    <!-- ========== 统计卡片 ========== -->
+    <div class="stats-bar">
+        <div class="stat-card total">
+            <h3>📋 总订单数</h3>
+            <div class="value" id="totalCount">0</div>
+        </div>
+        <div class="stat-card pending">
+            <h3>⏳ 待处理</h3>
+            <div class="value" id="pendingCount">0</div>
+        </div>
+        <div class="stat-card processing">
+            <h3>🍳 制作中</h3>
+            <div class="value" id="processingCount">0</div>
+        </div>
+        <div class="stat-card completed">
+            <h3>✅ 已完成</h3>
+            <div class="value" id="completedCount">0</div>
+        </div>
+    </div>
+
+    <!-- ========== 操作栏 ========== -->
+    <div class="action-bar">
+        <button class="action-btn refresh" onclick="loadOrders()">🔄 刷新数据</button>
+        <button class="action-btn export" onclick="exportOrders()">📥 导出订单</button>
+        <button class="action-btn clear" onclick="clearCompleted()">🗑️ 清除已完成</button>
+    </div>
+
+    <!-- ========== 订单列表 ========== -->
+    <section class="orders-section">
+        <h2 class="section-title">📦 订单管理</h2>
+        <div class="orders-grid" id="ordersGrid">
+            <div class="empty-state">
+                <div class="icon">📭</div>
+                <p>暂无订单数据</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ========== 全局变量 ==========
+        let allOrders = [];
+        let pollingInterval = null;
+
+        // ========== API 请求封装 ==========
+        async function apiGet(endpoint) {
+            try {
+                const response = await fetch(`http://localhost:8000${endpoint}`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (error) {
+                console.error(`API GET ${endpoint} 失败:`, error);
+                return null;
+            }
+        }
+
+        async function apiPost(endpoint, data) {
+            try {
+                const response = await fetch(`http://localhost:8000${endpoint}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return await response.json();
+            } catch (error) {
+                console.error(`API POST ${endpoint} 失败:`, error);
+                return null;
+            }
+        }
+
+        // ========== 页面初始化 ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initChannelFilter();
+            loadOrders();
+            startPolling();
+        });
+
+        // ========== 初始化频道筛选器 ==========
+        function initChannelFilter() {
+            const select = document.getElementById('channelFilter');
+            for (let i = 1; i <= 100; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `频道 ${i}`;
+                select.appendChild(option);
+            }
+        }
+
+        // ========== 加载订单数据 ==========
+        async function loadOrders() {
+            const data = await apiGet('/api/orders');
+            if (!data || !data.orders) {
+                updateConnectionStatus(false);
+                return;
+            }
+
+            updateConnectionStatus(true);
+            allOrders = data.orders;
+
+            const selectedChannel = document.getElementById('channelFilter').value;
+            let filteredOrders = allOrders;
+
+            if (selectedChannel !== 'all') {
+                filteredOrders = allOrders.filter(o => String(o.table_id) === selectedChannel);
+            }
+
+            filteredOrders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+            updateStats(filteredOrders);
+            renderOrders(filteredOrders);
+        }
+
+        // ========== 更新统计数据 ==========
+        function updateStats(orders) {
+            const total = orders.length;
+            const pending = orders.filter(o => o.status === 'pending').length;
+            const processing = orders.filter(o => o.status === 'processing').length;
+            const completed = orders.filter(o => o.status === 'completed').length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('processingCount').textContent = processing;
+            document.getElementById('completedCount').textContent = completed;
+        }
+
+        // ========== 渲染订单列表 ==========
+        function renderOrders(orders) {
+            const grid = document.getElementById('ordersGrid');
+
+            if (orders.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="icon">📭</div>
+                        <p>暂无订单数据</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = orders.map(order => `
+                <div class="order-card ${order.status}">
+                    <div class="order-header">
+                        <span class="order-id">#${order.order_id}</span>
+                        <span class="channel-badge">频道 ${order.table_id}</span>
+                    </div>
+                    <div class="order-time">📅 ${formatDateTime(order.created_at)}</div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span class="item-name">${item.name}</span>
+                                <span class="item-qty">×${item.quantity}</span>
+                                <span class="item-price">¥${item.price}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-footer">
+                        <span class="order-total">总计：¥${order.total_price}</span>
+                        <span class="order-status ${order.status}">${getStatusText(order.status)}</span>
+                    </div>
+                    <div class="order-actions">
+                        ${order.status === 'pending' ? `
+                            <button class="btn btn-start" onclick="updateStatus(${order.order_id}, 'processing')">开始制作</button>
+                            <button class="btn btn-cancel" onclick="updateStatus(${order.order_id}, 'cancelled')">取消订单</button>
+                        ` : ''}
+                        ${order.status === 'processing' ? `
+                            <button class="btn btn-complete" onclick="updateStatus(${order.order_id}, 'completed')">完成订单</button>
+                            <button class="btn btn-cancel" onclick="updateStatus(${order.order_id}, 'cancelled')">取消订单</button>
+                        ` : ''}
+                        ${order.status !== 'completed' && order.status !== 'cancelled' ? `
+                            <button class="btn btn-delete" onclick="deleteOrder(${order.order_id})">删除</button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== 更新订单状态 ==========
+        async function updateStatus(orderId, newStatus) {
+            const result = await apiPost('/api/orders/status', {
+                order_id: orderId,
+                status: newStatus
+            });
+
+            if (result && result.success) {
+                loadOrders();
+            } else {
+                alert('状态更新失败，请重试');
+            }
+        }
+
+        // ========== 删除订单 ==========
+        async function deleteOrder(orderId) {
+            if (!confirm(`确定要删除订单 #${orderId} 吗？`)) return;
+
+            const result = await apiPost('/api/orders/delete', {
+                order_id: orderId
+            });
+
+            if (result && result.success) {
+                loadOrders();
+            } else {
+                alert('删除失败，请重试');
+            }
+        }
+
+        // ========== 清除已完成订单 ==========
+        async function clearCompleted() {
+            if (!confirm('确定要清除所有已完成的订单吗？')) return;
+
+            const completedOrders = allOrders.filter(o => o.status === 'completed');
+
+            for (const order of completedOrders) {
+                await apiPost('/api/orders/delete', { order_id: order.order_id });
+            }
+
+            loadOrders();
+        }
+
+        // ========== 导出订单 ==========
+        function exportOrders() {
+            const dataStr = JSON.stringify(allOrders, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `orders_${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ========== 轮询启动 ==========
+        function startPolling() {
+            pollingInterval = setInterval(loadOrders, 3000);
+        }
+
+        // ========== 连接状态更新 ==========
+        function updateConnectionStatus(connected) {
+            const dot = document.getElementById('statusDot');
+            const text = document.getElementById('statusText');
+
+            if (connected) {
+                dot.classList.add('connected');
+                text.textContent = '已连接';
+            } else {
+                dot.classList.remove('connected');
+                text.textContent = '连接断开';
+            }
+        }
+
+        // ========== 工具函数 ==========
+        function getStatusText(status) {
+            const map = {
+                'pending': '待处理',
+                'processing': '制作中',
+                'completed': '已完成',
+                'cancelled': '已取消'
+            };
+            return map[status] || status;
+        }
+
+        function formatDateTime(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleString('zh-CN', {
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+    </script>
+</body>
+</html>
